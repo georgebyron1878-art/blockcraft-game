@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile BlockCraft</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:#87ceeb;
+font-family:Arial;
+touch-action:none;
+}
+
+#player{
+position:absolute;
+width:40px;
+height:40px;
+background:red;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+border-radius:8px;
+}
+
+.block{
+position:absolute;
+width:50px;
+height:50px;
+background:#55aa55;
+border:2px solid #333;
+box-sizing:border-box;
+}
+
+#ui{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:10px;
+}
+
+button{
+width:70px;
+height:70px;
+font-size:24px;
+border:none;
+border-radius:16px;
+background:white;
+}
+</style>
+</head>
+<body>
+
+<div id="player"></div>
+
+<script>
+let px = window.innerWidth/2;
+let py = window.innerHeight/2;
+
+const player = document.getElementById("player");
+
+function update(){
+player.style.left = px+"px";
+player.style.top = py+"px";
+}
+
+for(let i=0;i<40;i++){
+
+const b = document.createElement("div");
+b.className = "block";
+
+b.style.left = Math.random()*window.innerWidth+"px";
+b.style.top = Math.random()*window.innerHeight+"px";
+
+b.onclick = ()=>{
+
+b.remove();
+
+};
+
+document.body.appendChild(b);
+}
+
+const ui = document.createElement("div");
+ui.id = "ui";
+
+ui.innerHTML = `
+<button id="up">⬆️</button>
+<button id="left">⬅️</button>
+<button id="right">➡️</button>
+<button id="down">⬇️</button>
+`;
+
+document.body.appendChild(ui);
+
+function move(dx,dy){
+px += dx;
+py += dy;
+update();
+}
+
+document.getElementById("up").ontouchstart=()=>move(0,-20);
+document.getElementById("down").ontouchstart=()=>move(0,20);
+document.getElementById("left").ontouchstart=()=>move(-20,0);
+document.getElementById("right").ontouchstart=()=>move(20,0);
+
+update();
+</script>
+
+</body>
+</html>
